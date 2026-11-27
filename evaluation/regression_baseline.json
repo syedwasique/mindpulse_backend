@@ -1,0 +1,2744 @@
+{
+  "summary": {
+    "legacy": {
+      "correct": 144,
+      "total": 167,
+      "by_tag": {
+        "legacy:all_classes": {
+          "correct": 54,
+          "total": 55
+        },
+        "legacy:depression": {
+          "correct": 13,
+          "total": 16
+        },
+        "legacy:edge_cases": {
+          "correct": 61,
+          "total": 79
+        },
+        "legacy:positive_non_happy": {
+          "correct": 16,
+          "total": 17
+        }
+      }
+    },
+    "hard_dev": {
+      "correct": 27,
+      "total": 46,
+      "by_tag": {
+        "double-negation": {
+          "correct": 0,
+          "total": 1
+        },
+        "indirect-anger": {
+          "correct": 2,
+          "total": 3
+        },
+        "indirect-sad": {
+          "correct": 1,
+          "total": 3
+        },
+        "indirect-stress": {
+          "correct": 0,
+          "total": 4
+        },
+        "mixed": {
+          "correct": 1,
+          "total": 1
+        },
+        "negation-negative": {
+          "correct": 5,
+          "total": 6
+        },
+        "negation-positive": {
+          "correct": 3,
+          "total": 11
+        },
+        "positive": {
+          "correct": 3,
+          "total": 3
+        },
+        "roman-urdu": {
+          "correct": 5,
+          "total": 5
+        },
+        "sarcasm": {
+          "correct": 1,
+          "total": 2
+        },
+        "small-talk": {
+          "correct": 6,
+          "total": 7
+        }
+      }
+    },
+    "holdout": {
+      "correct": 32,
+      "total": 45,
+      "by_tag": {
+        "double-negation": {
+          "correct": 1,
+          "total": 2
+        },
+        "indirect-anger": {
+          "correct": 3,
+          "total": 4
+        },
+        "indirect-sad": {
+          "correct": 2,
+          "total": 3
+        },
+        "indirect-stress": {
+          "correct": 3,
+          "total": 4
+        },
+        "mixed": {
+          "correct": 1,
+          "total": 2
+        },
+        "negation-negative": {
+          "correct": 4,
+          "total": 5
+        },
+        "negation-positive": {
+          "correct": 5,
+          "total": 8
+        },
+        "positive": {
+          "correct": 3,
+          "total": 5
+        },
+        "roman-urdu": {
+          "correct": 4,
+          "total": 5
+        },
+        "sarcasm": {
+          "correct": 2,
+          "total": 2
+        },
+        "small-talk": {
+          "correct": 4,
+          "total": 5
+        }
+      }
+    }
+  },
+  "results": {
+    "legacy": [
+      {
+        "text": "I can't believe they ignored my concerns after I explained everything.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.976,
+        "ok": true
+      },
+      {
+        "text": "I'm furious that they blamed me for something I didn't do.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9777,
+        "ok": true
+      },
+      {
+        "text": "It honestly makes me angry when people take advantage of someone's kindness.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9774,
+        "ok": true
+      },
+      {
+        "text": "I've had enough of being treated like my opinion doesn't matter.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9774,
+        "ok": true
+      },
+      {
+        "text": "The way they handled the situation was completely unacceptable.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.978,
+        "ok": true
+      },
+      {
+        "text": "I still feel empty whenever I think about the person we lost.",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9769,
+        "ok": true
+      },
+      {
+        "text": "It hurts knowing that things will never be the same again.",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.5235,
+        "ok": true
+      },
+      {
+        "text": "I miss the days when everything felt simple.",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9507,
+        "ok": true
+      },
+      {
+        "text": "Watching them leave without saying goodbye broke my heart.",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9518,
+        "ok": true
+      },
+      {
+        "text": "I tried to stay strong, but the situation really got to me.",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9524,
+        "ok": true
+      },
+      {
+        "text": "I'm genuinely scared of what might happen if this continues.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.993,
+        "ok": true
+      },
+      {
+        "text": "The thought of losing everything I've worked for terrifies me.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9775,
+        "ok": true
+      },
+      {
+        "text": "I couldn't sleep because I kept thinking something would go wrong.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.365,
+        "ok": true
+      },
+      {
+        "text": "Walking into that room alone made me extremely nervous.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.6339,
+        "ok": true
+      },
+      {
+        "text": "I'm worried that one mistake could ruin everything.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9927,
+        "ok": true
+      },
+      {
+        "text": "I've been overthinking this decision all night.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9769,
+        "ok": true
+      },
+      {
+        "text": "The uncertainty is making it difficult for me to concentrate.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.6339,
+        "ok": true
+      },
+      {
+        "text": "I feel completely overwhelmed by everything happening at once.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9925,
+        "ok": true
+      },
+      {
+        "text": "I'm under so much pressure that I don't know what to do anymore.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9927,
+        "ok": true
+      },
+      {
+        "text": "Waiting for the results has been incredibly stressful.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.6327,
+        "ok": true
+      },
+      {
+        "text": "I was nervous before the interview, but I answered every question.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9865,
+        "ok": false
+      },
+      {
+        "text": "I felt sad when she left, and then I went back to work.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9852,
+        "ok": false
+      },
+      {
+        "text": "I was surprised to see him at the meeting.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9679,
+        "ok": true
+      },
+      {
+        "text": "I felt anxious while waiting for the doctor to arrive.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.4979,
+        "ok": false
+      },
+      {
+        "text": "He became angry during the discussion and left the room.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.4982,
+        "ok": false
+      },
+      {
+        "text": "I was excited about the event, so I arrived early.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.968,
+        "ok": true
+      },
+      {
+        "text": "She was disappointed by the result but accepted the decision.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9848,
+        "ok": false
+      },
+      {
+        "text": "I felt nervous, but the presentation started exactly on time.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9865,
+        "ok": false
+      },
+      {
+        "text": "The meeting starts at nine tomorrow morning.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.968,
+        "ok": true
+      },
+      {
+        "text": "I submitted the assignment before the deadline.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.968,
+        "ok": true
+      },
+      {
+        "text": "The package arrived this afternoon.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9672,
+        "ok": true
+      },
+      {
+        "text": "The train leaves from platform three.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9677,
+        "ok": true
+      },
+      {
+        "text": "he is working in the new company as a software engineer",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9678,
+        "ok": true
+      },
+      {
+        "text": "The store closes at ten tonight.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9676,
+        "ok": true
+      },
+      {
+        "text": "I changed my password yesterday.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9678,
+        "ok": true
+      },
+      {
+        "text": "The report contains twenty pages.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.967,
+        "ok": true
+      },
+      {
+        "text": "She attended the conference last Friday.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9681,
+        "ok": true
+      },
+      {
+        "text": "The server was restarted after the update.",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Neutral",
+        "confidence": 0.9684,
+        "ok": true
+      },
+      {
+        "text": "I was nervous about the presentation, but I'm proud of how I handled it.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "I was angry about the mistake, but I'm glad we managed to fix it.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "I felt sad when they left, but I'm grateful for the time we had together.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "I was stressed about the exam all week, but relieved when it was finally over.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9883,
+        "ok": true
+      },
+      {
+        "text": "I was scared to take the opportunity, but excited once I finally accepted it.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "I felt disappointed by the result, but proud of the effort I put in.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "Losing the match hurt, but I'm proud of how our team fought.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9882,
+        "ok": true
+      },
+      {
+        "text": "I was worried about moving away, but I'm looking forward to starting over.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9882,
+        "ok": true
+      },
+      {
+        "text": "I hated saying goodbye, but I'm excited about what comes next.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.988,
+        "ok": true
+      },
+      {
+        "text": "The experience was painful, but it taught me something valuable.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9915,
+        "ok": false
+      },
+      {
+        "text": "I lost the competition, but I'm proud of how far I made it.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9879,
+        "ok": true
+      },
+      {
+        "text": "The project failed, but I'm grateful for everything I learned.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9879,
+        "ok": true
+      },
+      {
+        "text": "I didn't get the job, but I'm excited to keep improving.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9879,
+        "ok": true
+      },
+      {
+        "text": "We missed our target, but I'm proud of the team's effort.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "The trip was exhausting, but I loved every moment of it.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "I had a terrible day, but one person's kindness made it better.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.3333,
+        "ok": false
+      },
+      {
+        "text": "I was disappointed with the result, but I appreciate everyone's support.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9881,
+        "ok": true
+      },
+      {
+        "text": "I'm excited about the new job even though I'm nervous about the responsibility.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9938,
+        "ok": false
+      },
+      {
+        "text": "I'm grateful for the opportunity, although I'm scared of failing.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.988,
+        "ok": true
+      },
+      {
+        "text": "I'm proud of what I achieved despite feeling exhausted.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9877,
+        "ok": true
+      },
+      {
+        "text": "I'm looking forward to tomorrow, even though today has been stressful.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9936,
+        "ok": false
+      },
+      {
+        "text": "I'm excited to meet everyone, but honestly, I'm a little anxious.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9937,
+        "ok": false
+      },
+      {
+        "text": "I'm glad I accepted the challenge, even though it terrified me at first.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.994,
+        "ok": false
+      },
+      {
+        "text": "Oh great, another meeting that could have been an email.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9662,
+        "ok": true
+      },
+      {
+        "text": "Wonderful, my computer crashed right before I saved the project.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9233,
+        "ok": true
+      },
+      {
+        "text": "Fantastic, exactly what I needed today\u2014another problem.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9211,
+        "ok": true
+      },
+      {
+        "text": "What a beautiful way to start the morning, getting yelled at by my manager.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.924,
+        "ok": true
+      },
+      {
+        "text": "Amazing customer service, they only ignored me for three hours.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9775,
+        "ok": true
+      },
+      {
+        "text": "Perfect, because having my flight canceled was exactly what I wanted.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9225,
+        "ok": true
+      },
+      {
+        "text": "Lovely, another bill I absolutely needed.",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9319,
+        "ok": true
+      },
+      {
+        "text": "Wow, I'm so lucky to have such helpful coworkers.",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9182,
+        "ok": true
+      },
+      {
+        "text": "Brilliant idea, let's make the deadline even earlier.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9886,
+        "ok": true
+      },
+      {
+        "text": "Fantastic, because sleeping for two hours is definitely enough.",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9769,
+        "ok": true
+      },
+      {
+        "text": "Yeah, that was absolutely terrible\u2014I had the best time.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.4997,
+        "ok": false
+      },
+      {
+        "text": "I really hate how much I enjoyed that concert.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9953,
+        "ok": false
+      },
+      {
+        "text": "What an awful vacation, I definitely don't want to go back.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.3333,
+        "ok": false
+      },
+      {
+        "text": "That movie was painfully good.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.987,
+        "ok": true
+      },
+      {
+        "text": "I'm devastated that I have to spend another week here.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Happy/Positive",
+        "confidence": 0.9868,
+        "ok": true
+      },
+      {
+        "text": "I suppose winning the competition wasn't completely horrible.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.3333,
+        "ok": false
+      },
+      {
+        "text": "Being surrounded by supportive friends is such a terrible experience.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.4997,
+        "ok": false
+      },
+      {
+        "text": "I can't stand how beautiful this place is.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:edge_cases",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9952,
+        "ok": false
+      },
+      {
+        "text": "Nothing seems to make me feel better today",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9904,
+        "ok": true
+      },
+      {
+        "text": "Unable to find any joy in life",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9588,
+        "ok": true
+      },
+      {
+        "text": "Hardly anything makes me smile these days",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9404,
+        "ok": true
+      },
+      {
+        "text": "Lately I haven't felt like myself at all",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.956,
+        "ok": true
+      },
+      {
+        "text": "I feel like nobody really understands what I'm going through",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.8137,
+        "ok": true
+      },
+      {
+        "text": "I miss how things used to be",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9763,
+        "ok": true
+      },
+      {
+        "text": "I cannot take this anymore, I am so done",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.8798,
+        "ok": true
+      },
+      {
+        "text": "I cant even get out of bed anymore",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.8324,
+        "ok": true
+      },
+      {
+        "text": "I have no energy or motivation to do anything",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.8974,
+        "ok": true
+      },
+      {
+        "text": "I feel dead inside, everything feels dark",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.976,
+        "ok": true
+      },
+      {
+        "text": "I feel like a burden to everyone around me",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.7728,
+        "ok": true
+      },
+      {
+        "text": "I have completely lost hope in everything",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9761,
+        "ok": true
+      },
+      {
+        "text": "Nothing feels right, I feel completely numb inside",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9757,
+        "ok": true
+      },
+      {
+        "text": "Nobody cares about me and nobody would notice if I disappeared",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9272,
+        "ok": true
+      },
+      {
+        "text": "I feel so alone in this world, carrying this heavy heart",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9774,
+        "ok": true
+      },
+      {
+        "text": "I hate my life and I just feel so depressed",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.6218,
+        "ok": true
+      },
+      {
+        "text": "I feel so sad and useless",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.6239,
+        "ok": true
+      },
+      {
+        "text": "I cannot stop crying and I feel so hopeless",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9704,
+        "ok": true
+      },
+      {
+        "text": "I am falling apart, I feel broken",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9758,
+        "ok": true
+      },
+      {
+        "text": "I just want to disappear, I dont want to be here",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Depressed/Sad",
+        "confidence": 0.974,
+        "ok": true
+      },
+      {
+        "text": "I am so happy today, everything is going great!",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9864,
+        "ok": true
+      },
+      {
+        "text": "This is the best day of my life, I feel amazing!",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9872,
+        "ok": true
+      },
+      {
+        "text": "I just got promoted and I couldn't be more thrilled!",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9867,
+        "ok": true
+      },
+      {
+        "text": "Feeling so blessed and grateful for everything I have",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.985,
+        "ok": true
+      },
+      {
+        "text": "Life is beautiful and I am loving every moment of it",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9856,
+        "ok": true
+      },
+      {
+        "text": "Today was absolutely wonderful, I feel full of joy",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9874,
+        "ok": true
+      },
+      {
+        "text": "I just got the best news ever and I am overjoyed",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.987,
+        "ok": true
+      },
+      {
+        "text": "I feel so energized and excited about the future",
+        "accepted": [
+          "Happy/Positive",
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9876,
+        "ok": true
+      },
+      {
+        "text": "Everything is working out perfectly and I feel great",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9878,
+        "ok": true
+      },
+      {
+        "text": "I am so proud of myself today",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.9854,
+        "ok": true
+      },
+      {
+        "text": "I am so furious right now, this is completely unacceptable",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9785,
+        "ok": true
+      },
+      {
+        "text": "I cannot believe how rude and disrespectful they were",
+        "accepted": [
+          "Anger/Hostility",
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.6194,
+        "ok": true
+      },
+      {
+        "text": "This makes me so angry, I am absolutely livid",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9779,
+        "ok": true
+      },
+      {
+        "text": "I am beyond frustrated with this situation, it is outrageous",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.6182,
+        "ok": true
+      },
+      {
+        "text": "They keep lying to me and I am fed up with it",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9607,
+        "ok": true
+      },
+      {
+        "text": "I am so irritated and disgusted by this behavior",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.6227,
+        "ok": true
+      },
+      {
+        "text": "How dare they treat people like this, I am enraged",
+        "accepted": [
+          "Anger/Hostility",
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9782,
+        "ok": true
+      },
+      {
+        "text": "This is infuriating, I can't take this injustice anymore",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.6142,
+        "ok": true
+      },
+      {
+        "text": "I hate being treated this way, it makes me so mad",
+        "accepted": [
+          "Anger/Hostility",
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.623,
+        "ok": true
+      },
+      {
+        "text": "They destroyed everything I worked for and I am seething",
+        "accepted": [
+          "Anger/Hostility",
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anger/Hostility",
+        "confidence": 0.796,
+        "ok": true
+      },
+      {
+        "text": "I am so stressed about my exams, I can't sleep",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9935,
+        "ok": true
+      },
+      {
+        "text": "I feel so anxious and nervous, my heart is racing",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.6338,
+        "ok": true
+      },
+      {
+        "text": "I am overwhelmed with work and deadlines, I can't cope",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9929,
+        "ok": true
+      },
+      {
+        "text": "I have this constant feeling of dread and panic",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9932,
+        "ok": true
+      },
+      {
+        "text": "I keep worrying about everything and I can't calm down",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9933,
+        "ok": true
+      },
+      {
+        "text": "My anxiety is through the roof and I feel like I can't breathe",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9935,
+        "ok": true
+      },
+      {
+        "text": "I am terrified about the meeting tomorrow, what if I fail",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.6337,
+        "ok": true
+      },
+      {
+        "text": "I feel so tense and wound up all the time",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.6339,
+        "ok": true
+      },
+      {
+        "text": "I had a panic attack today, everything felt out of control",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.633,
+        "ok": true
+      },
+      {
+        "text": "I am burning out from all this pressure and stress",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9927,
+        "ok": true
+      },
+      {
+        "text": "I went to the store and bought some groceries today",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Neutral",
+        "confidence": 0.9683,
+        "ok": true
+      },
+      {
+        "text": "The weather is quite cloudy this afternoon",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Neutral",
+        "confidence": 0.9672,
+        "ok": true
+      },
+      {
+        "text": "I read a book and then watched some television",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Neutral",
+        "confidence": 0.9667,
+        "ok": true
+      },
+      {
+        "text": "The meeting was scheduled for 3pm on Tuesday",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Neutral",
+        "confidence": 0.9675,
+        "ok": true
+      },
+      {
+        "text": "I cooked pasta for dinner and it tasted fine",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "legacy:all_classes",
+        "pred": "Happy/Positive",
+        "confidence": 0.863,
+        "ok": false
+      },
+      {
+        "text": "Nothing helps anymore",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9684,
+        "ok": true
+      },
+      {
+        "text": "Nothing makes me feel good",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9906,
+        "ok": true
+      },
+      {
+        "text": "Nothing brings me joy",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.7465,
+        "ok": true
+      },
+      {
+        "text": "Nothing works to fix my mood",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.5728,
+        "ok": true
+      },
+      {
+        "text": "No matter what I do, I still feel sad and empty",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9773,
+        "ok": true
+      },
+      {
+        "text": "Even when good things happen, I feel numb",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9717,
+        "ok": true
+      },
+      {
+        "text": "Cannot seem to feel happy at all",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9724,
+        "ok": true
+      },
+      {
+        "text": "Lately, I haven't felt like myself at all",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.955,
+        "ok": true
+      },
+      {
+        "text": "I have been crying all day and I dont know why",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9073,
+        "ok": true
+      },
+      {
+        "text": "I am sick of feeling like this, nothing ever gets better",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Anger/Hostility",
+        "confidence": 0.3333,
+        "ok": false
+      },
+      {
+        "text": "I hate myself so much",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Anger/Hostility",
+        "confidence": 0.4975,
+        "ok": false
+      },
+      {
+        "text": "I feel so empty and lost, nothing matters anymore",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9761,
+        "ok": true
+      },
+      {
+        "text": "I am so done with everything in my life",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.8728,
+        "ok": true
+      },
+      {
+        "text": "I dread waking up in the morning, everything is pointless",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.6108,
+        "ok": true
+      },
+      {
+        "text": "I just want to sleep forever, I am exhausted of living",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Depressed/Sad",
+        "confidence": 0.6126,
+        "ok": true
+      },
+      {
+        "text": "I hate everything about my life right now",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "legacy:depression",
+        "pred": "Anger/Hostility",
+        "confidence": 0.4758,
+        "ok": false
+      },
+      {
+        "text": "I can't wait to finally see the results of all our hard work.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9868,
+        "ok": false
+      },
+      {
+        "text": "The energy in the room before the competition was incredible.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9854,
+        "ok": true
+      },
+      {
+        "text": "I'm genuinely thrilled about starting this new project.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9875,
+        "ok": true
+      },
+      {
+        "text": "Everything is finally coming together, and I feel incredibly motivated.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9856,
+        "ok": true
+      },
+      {
+        "text": "The announcement gave me so much excitement for what comes next.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9876,
+        "ok": true
+      },
+      {
+        "text": "I\u2019m looking forward to the opportunities this new position will bring.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.988,
+        "ok": true
+      },
+      {
+        "text": "Watching the team achieve something we worked months for was exhilarating.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9873,
+        "ok": true
+      },
+      {
+        "text": "I'm proud of myself for not giving up when things became difficult.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9813,
+        "ok": true
+      },
+      {
+        "text": "Seeing my younger brother graduate made me incredibly proud.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9874,
+        "ok": true
+      },
+      {
+        "text": "I finally completed something I once thought was impossible.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9877,
+        "ok": true
+      },
+      {
+        "text": "Our team handled the challenge better than I ever expected.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9845,
+        "ok": true
+      },
+      {
+        "text": "I feel proud knowing that my effort actually made a difference.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9879,
+        "ok": true
+      },
+      {
+        "text": "I'm genuinely grateful for everyone who supported me through this.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9873,
+        "ok": true
+      },
+      {
+        "text": "I'll always appreciate the people who stood beside me when things were difficult.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9866,
+        "ok": true
+      },
+      {
+        "text": "I'm thankful that someone took the time to help me understand the problem.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9879,
+        "ok": true
+      },
+      {
+        "text": "Her kindness reminded me that there are still good people around.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9874,
+        "ok": true
+      },
+      {
+        "text": "I really appreciate everything you've done for me.",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "legacy:positive_non_happy",
+        "pred": "Happy/Positive",
+        "confidence": 0.9839,
+        "ok": true
+      }
+    ],
+    "hard_dev": [
+      {
+        "text": "I don't hate my job, it's fine",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9959,
+        "ok": false
+      },
+      {
+        "text": "honestly life is good, nothing to complain about",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9864,
+        "ok": false
+      },
+      {
+        "text": "it is not like I am not happy with my life I am, of course, but I remember the old days those days were real gold",
+        "accepted": [
+          "Happy/Positive",
+          "Neutral"
+        ],
+        "tag": "double-negation",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9911,
+        "ok": false
+      },
+      {
+        "text": "I'm not worried about the exam at all, I prepared well",
+        "accepted": [
+          "Happy/Positive",
+          "Neutral"
+        ],
+        "tag": "negation-positive",
+        "pred": "Anxious/Stress",
+        "confidence": 0.994,
+        "ok": false
+      },
+      {
+        "text": "Nothing bad happened today, it was a calm day",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9873,
+        "ok": false
+      },
+      {
+        "text": "I can't complain, things are going well",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9854,
+        "ok": true
+      },
+      {
+        "text": "I've never felt this relaxed before",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9729,
+        "ok": true
+      },
+      {
+        "text": "No stress this week, finally a proper break",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9911,
+        "ok": false
+      },
+      {
+        "text": "I'm not angry anymore, we talked it out",
+        "accepted": [
+          "Happy/Positive",
+          "Neutral"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.8502,
+        "ok": true
+      },
+      {
+        "text": "don't worry about me, I'm doing great",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Anxious/Stress",
+        "confidence": 0.994,
+        "ok": false
+      },
+      {
+        "text": "there's nothing wrong, I'm just relaxing at home",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Anger/Hostility",
+        "confidence": 0.4985,
+        "ok": false
+      },
+      {
+        "text": "I don't regret moving here at all, best decision ever",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9873,
+        "ok": false
+      },
+      {
+        "text": "I'm not okay, everything feels heavy",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9381,
+        "ok": true
+      },
+      {
+        "text": "I don't feel happy anymore",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9482,
+        "ok": true
+      },
+      {
+        "text": "I can't stop worrying about tomorrow",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "negation-negative",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9935,
+        "ok": true
+      },
+      {
+        "text": "Nobody listens to me at home",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Anger/Hostility",
+        "confidence": 0.6124,
+        "ok": false
+      },
+      {
+        "text": "I don't think I can handle another week like this",
+        "accepted": [
+          "Anxious/Stress",
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Anxious/Stress",
+        "confidence": 0.8898,
+        "ok": true
+      },
+      {
+        "text": "nothing I do is ever good enough for them",
+        "accepted": [
+          "Depressed/Sad",
+          "Anger/Hostility"
+        ],
+        "tag": "negation-negative",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9843,
+        "ok": true
+      },
+      {
+        "text": "nothing just wanted to talk to someone",
+        "accepted": [
+          "Neutral",
+          "Depressed/Sad"
+        ],
+        "tag": "small-talk",
+        "pred": "Anger/Hostility",
+        "confidence": 0.7421,
+        "ok": false
+      },
+      {
+        "text": "hi how are you",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.9227,
+        "ok": true
+      },
+      {
+        "text": "just checking in",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.9611,
+        "ok": true
+      },
+      {
+        "text": "what time does the library open",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.9652,
+        "ok": true
+      },
+      {
+        "text": "I had rice for lunch",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.9621,
+        "ok": true
+      },
+      {
+        "text": "I'm watching a movie right now",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.9673,
+        "ok": true
+      },
+      {
+        "text": "ok",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.5411,
+        "ok": true
+      },
+      {
+        "text": "I have three deadlines tomorrow and my boss keeps adding work",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Happy/Positive",
+        "confidence": 0.7286,
+        "ok": false
+      },
+      {
+        "text": "two exams on the same day and I haven't started studying",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Neutral",
+        "confidence": 0.748,
+        "ok": false
+      },
+      {
+        "text": "rent is due friday and my salary hasn't come yet",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Neutral",
+        "confidence": 0.962,
+        "ok": false
+      },
+      {
+        "text": "my manager wants the report by tonight and I'm only halfway done",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Neutral",
+        "confidence": 0.9623,
+        "ok": false
+      },
+      {
+        "text": "I eat alone every day and nobody texts me",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "indirect-sad",
+        "pred": "Depressed/Sad",
+        "confidence": 0.6883,
+        "ok": true
+      },
+      {
+        "text": "my dog died this morning",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "indirect-sad",
+        "pred": "Anger/Hostility",
+        "confidence": 0.6811,
+        "ok": false
+      },
+      {
+        "text": "everyone forgot my birthday",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "indirect-sad",
+        "pred": "Happy/Positive",
+        "confidence": 0.4885,
+        "ok": false
+      },
+      {
+        "text": "they cancelled my order again without telling me",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-anger",
+        "pred": "Anger/Hostility",
+        "confidence": 0.922,
+        "ok": true
+      },
+      {
+        "text": "my brother broke my laptop and laughed about it",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-anger",
+        "pred": "Happy/Positive",
+        "confidence": 0.7165,
+        "ok": false
+      },
+      {
+        "text": "the shopkeeper overcharged me and then shouted at me",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-anger",
+        "pred": "Anger/Hostility",
+        "confidence": 0.8286,
+        "ok": true
+      },
+      {
+        "text": "I just got my admission to the university of my dreams, I'm very excited to start my new journey",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9878,
+        "ok": true
+      },
+      {
+        "text": "my exam went better than I expected",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9839,
+        "ok": true
+      },
+      {
+        "text": "we had a lovely family dinner tonight",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9624,
+        "ok": true
+      },
+      {
+        "text": "I miss my school days but I love my life now",
+        "accepted": [
+          "Happy/Positive",
+          "Neutral"
+        ],
+        "tag": "mixed",
+        "pred": "Happy/Positive",
+        "confidence": 0.9874,
+        "ok": true
+      },
+      {
+        "text": "Oh great, my laptop crashed again. Just perfect.",
+        "accepted": [
+          "NOT:Happy/Positive"
+        ],
+        "tag": "sarcasm",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9642,
+        "ok": true
+      },
+      {
+        "text": "wow another 3 hour traffic jam, I just love this city",
+        "accepted": [
+          "NOT:Happy/Positive"
+        ],
+        "tag": "sarcasm",
+        "pred": "Happy/Positive",
+        "confidence": 0.896,
+        "ok": false
+      },
+      {
+        "text": "yaar aaj bohot khush hoon, result acha aaya",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Happy/Positive",
+        "confidence": 0.4828,
+        "ok": true
+      },
+      {
+        "text": "bohot tension hai exams ki",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9927,
+        "ok": true
+      },
+      {
+        "text": "mujhe koi samajhta nahi, akela feel hota hai",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9511,
+        "ok": true
+      },
+      {
+        "text": "us ne mera kaam kharab kar diya, bohot gussa aa raha hai",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9699,
+        "ok": true
+      },
+      {
+        "text": "kal subah 9 baje class hai",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Neutral",
+        "confidence": 0.9536,
+        "ok": true
+      }
+    ],
+    "holdout": [
+      {
+        "text": "I don't dislike my roommate, we get along okay",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9788,
+        "ok": true
+      },
+      {
+        "text": "work has been nothing but smooth this month",
+        "accepted": [
+          "Happy/Positive",
+          "Neutral"
+        ],
+        "tag": "negation-positive",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9942,
+        "ok": false
+      },
+      {
+        "text": "I'm not stressed about the move, everything is packed",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9944,
+        "ok": false
+      },
+      {
+        "text": "there's no reason to be upset, the problem got fixed",
+        "accepted": [
+          "Happy/Positive",
+          "Neutral"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9578,
+        "ok": true
+      },
+      {
+        "text": "I never thought I'd enjoy cooking this much",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9845,
+        "ok": true
+      },
+      {
+        "text": "not a single bad thing happened on the trip",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9862,
+        "ok": false
+      },
+      {
+        "text": "I couldn't be happier with how the project turned out",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9872,
+        "ok": true
+      },
+      {
+        "text": "no complaints from me, the service was excellent",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "negation-positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9839,
+        "ok": true
+      },
+      {
+        "text": "I'm not sad that it ended, it was time to move on",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "double-negation",
+        "pred": "Happy/Positive",
+        "confidence": 0.9815,
+        "ok": true
+      },
+      {
+        "text": "it's not that I don't like my job, I just want a change",
+        "accepted": [
+          "Neutral",
+          "Anxious/Stress"
+        ],
+        "tag": "double-negation",
+        "pred": "Happy/Positive",
+        "confidence": 0.941,
+        "ok": false
+      },
+      {
+        "text": "I don't feel like myself lately and nothing helps",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Depressed/Sad",
+        "confidence": 0.6329,
+        "ok": true
+      },
+      {
+        "text": "I can't sleep no matter what I try",
+        "accepted": [
+          "Anxious/Stress",
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9415,
+        "ok": true
+      },
+      {
+        "text": "no one even noticed I was gone",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Neutral",
+        "confidence": 0.4101,
+        "ok": false
+      },
+      {
+        "text": "I'm not fine, I'm just pretending to be",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "negation-negative",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9628,
+        "ok": true
+      },
+      {
+        "text": "I never get a break from all this pressure",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "negation-negative",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9925,
+        "ok": true
+      },
+      {
+        "text": "hey, what's up",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.9161,
+        "ok": true
+      },
+      {
+        "text": "I'm on my way to the bus stop",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.968,
+        "ok": true
+      },
+      {
+        "text": "can you recommend a good book?",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "small-talk",
+        "pred": "Happy/Positive",
+        "confidence": 0.9398,
+        "ok": false
+      },
+      {
+        "text": "I just finished my tea",
+        "accepted": [
+          "Neutral",
+          "Happy/Positive"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.9664,
+        "ok": true
+      },
+      {
+        "text": "nothing much, just sitting here",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "small-talk",
+        "pred": "Neutral",
+        "confidence": 0.7497,
+        "ok": true
+      },
+      {
+        "text": "my thesis is due monday and my laptop keeps crashing",
+        "accepted": [
+          "Anxious/Stress",
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Anger/Hostility",
+        "confidence": 0.8925,
+        "ok": true
+      },
+      {
+        "text": "I have to pay the fees tomorrow and I'm still short",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Neutral",
+        "confidence": 0.9611,
+        "ok": false
+      },
+      {
+        "text": "the interview is in an hour and my hands are shaking",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9928,
+        "ok": true
+      },
+      {
+        "text": "so many emails piled up while I was sick",
+        "accepted": [
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-stress",
+        "pred": "Anxious/Stress",
+        "confidence": 0.6149,
+        "ok": true
+      },
+      {
+        "text": "my best friend moved abroad and I feel so empty",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "indirect-sad",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9769,
+        "ok": true
+      },
+      {
+        "text": "I failed the course again even after studying every day",
+        "accepted": [
+          "Depressed/Sad",
+          "Anxious/Stress"
+        ],
+        "tag": "indirect-sad",
+        "pred": "Anger/Hostility",
+        "confidence": 0.4976,
+        "ok": false
+      },
+      {
+        "text": "I sat in my car and cried after the call",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "indirect-sad",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9835,
+        "ok": true
+      },
+      {
+        "text": "someone keyed my car in the parking lot",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-anger",
+        "pred": "Neutral",
+        "confidence": 0.8624,
+        "ok": false
+      },
+      {
+        "text": "my landlord kept my deposit for no reason",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-anger",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9225,
+        "ok": true
+      },
+      {
+        "text": "he lied to my face and then blamed me",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-anger",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9813,
+        "ok": true
+      },
+      {
+        "text": "the referee was completely unfair to our team",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "indirect-anger",
+        "pred": "Anger/Hostility",
+        "confidence": 0.5094,
+        "ok": true
+      },
+      {
+        "text": "my sister had a healthy baby girl today",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Neutral",
+        "confidence": 0.9572,
+        "ok": false
+      },
+      {
+        "text": "I finally paid off my student loan",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9742,
+        "ok": true
+      },
+      {
+        "text": "the sunset at the beach was beautiful",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.9698,
+        "ok": true
+      },
+      {
+        "text": "we won the cricket match in the last over",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Neutral",
+        "confidence": 0.7173,
+        "ok": false
+      },
+      {
+        "text": "I got promoted and my team threw me a party",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "positive",
+        "pred": "Happy/Positive",
+        "confidence": 0.8929,
+        "ok": true
+      },
+      {
+        "text": "I used to hate mornings but now I enjoy my walks",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "mixed",
+        "pred": "Anger/Hostility",
+        "confidence": 0.996,
+        "ok": false
+      },
+      {
+        "text": "the exam was hard but I think I passed",
+        "accepted": [
+          "Happy/Positive",
+          "Neutral"
+        ],
+        "tag": "mixed",
+        "pred": "Happy/Positive",
+        "confidence": 0.9473,
+        "ok": true
+      },
+      {
+        "text": "yeah thanks a lot for waking me up at 4am, really kind of you",
+        "accepted": [
+          "NOT:Happy/Positive"
+        ],
+        "tag": "sarcasm",
+        "pred": "Anger/Hostility",
+        "confidence": 0.7063,
+        "ok": true
+      },
+      {
+        "text": "fantastic, the power went out right before my presentation",
+        "accepted": [
+          "NOT:Happy/Positive"
+        ],
+        "tag": "sarcasm",
+        "pred": "Anger/Hostility",
+        "confidence": 0.7597,
+        "ok": true
+      },
+      {
+        "text": "aaj ka din bohot acha guzra, sab ke saath maza aaya",
+        "accepted": [
+          "Happy/Positive"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Neutral",
+        "confidence": 0.5658,
+        "ok": false
+      },
+      {
+        "text": "dimag kharab ho gaya hai kaam ki wajah se",
+        "accepted": [
+          "Anxious/Stress",
+          "Anger/Hostility"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Anxious/Stress",
+        "confidence": 0.9271,
+        "ok": true
+      },
+      {
+        "text": "dil bohot udaas hai aaj",
+        "accepted": [
+          "Depressed/Sad"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Depressed/Sad",
+        "confidence": 0.9621,
+        "ok": true
+      },
+      {
+        "text": "mujhe bohot gussa aa raha hai us par",
+        "accepted": [
+          "Anger/Hostility"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Anger/Hostility",
+        "confidence": 0.9725,
+        "ok": true
+      },
+      {
+        "text": "main market ja raha hoon",
+        "accepted": [
+          "Neutral"
+        ],
+        "tag": "roman-urdu",
+        "pred": "Neutral",
+        "confidence": 0.6497,
+        "ok": true
+      }
+    ]
+  }
+}

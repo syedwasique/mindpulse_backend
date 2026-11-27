@@ -1,0 +1,327 @@
+{% extends 'base.html' %}
+
+{% block title %}Google Cloud Natural Language — Sentiment & Psychological Analyzer{% endblock %}
+
+{% block content %}
+<div class="g-workspace">
+
+    <!-- Page Title & Meta Header -->
+    <section class="g-page-header">
+        <div class="g-header-title-row">
+            <div>
+                <h1 class="g-page-title">
+                    Natural Language API
+                    <span class="g-pill-badge g-pill-blue">v2.4 Demo</span>
+                </h1>
+                <p class="g-page-desc">
+                    Inspect text sentiment, psychological state indicators (depression, anxiety, stress, anger), sarcasm, and Roman Urdu features powered by a fine-tuned RoBERTa neural network and NRC emotion lexicon.
+                </p>
+            </div>
+            <div class="g-header-actions">
+                <a href="https://cloud.google.com/natural-language/docs" target="_blank" class="g-btn g-btn-outlined">
+                    <i class="fa-solid fa-book"></i> API Documentation
+                </a>
+            </div>
+        </div>
+
+        <!-- Metric Badges Row -->
+        <div class="g-meta-row">
+            <div class="g-meta-chip">
+                <i class="fa-solid fa-brain"></i> <span>Model: <strong>Hybrid RoBERTa-Base</strong></span>
+            </div>
+            <div class="g-meta-chip">
+                <i class="fa-solid fa-list-check"></i> <span>Lexicon: <strong>NRC Emotion (10-Dim)</strong></span>
+            </div>
+            <div class="g-meta-chip">
+                <i class="fa-solid fa-language"></i> <span>Languages: <strong>English, Roman Urdu</strong></span>
+            </div>
+            <div class="g-meta-chip">
+                <i class="fa-solid fa-bolt"></i> <span>Latency: <strong>~45ms</strong></span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main 2-Column Console Layout -->
+    <div class="g-console-grid">
+
+        <!-- LEFT COLUMN: Input Card -->
+        <div class="g-card g-input-card">
+            <div class="g-card-header">
+                <div class="g-card-title">
+                    <i class="fa-solid fa-align-left g-icon-blue"></i>
+                    <span>Input Text</span>
+                </div>
+                <div class="g-preset-select-wrap">
+                    <label for="samplePreset" class="g-preset-label">Sample:</label>
+                    <select id="samplePreset" class="g-select">
+                        <option value="" disabled selected>Select a sample post...</option>
+                        <option value="0">Depressed & Hopeless (EN)</option>
+                        <option value="1">Positive & Accomplished (EN)</option>
+                        <option value="2">Anxiety & Panic Attack (EN)</option>
+                        <option value="3">Angry & Hostile (EN)</option>
+                        <option value="4">Sarcasm & Rhetoric (EN)</option>
+                        <option value="5">Burnout & Exhaustion (EN)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="g-card-body">
+                <form id="analyze-form">
+                    <div class="g-textarea-container">
+                        <textarea
+                            id="text-input"
+                            class="g-textarea"
+                            placeholder="Enter text to analyze sentiment and psychological indicators (e.g., 'Lately I've been feeling extremely overwhelmed and exhausted, like no matter what I do I can't catch up...')"
+                            maxlength="1000"
+                            required
+                            aria-label="Input Text"
+                        ></textarea>
+                        <div class="g-textarea-footer">
+                            <span class="g-char-counter" id="charCount">0 / 1000</span>
+                            <button type="button" class="g-btn-text" id="clearBtn" title="Clear input">
+                                <i class="fa-solid fa-xmark"></i> Clear
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick Tag Chips -->
+                    <div class="g-chip-group">
+                        <span class="g-chip-group-label">Presets:</span>
+                        <button type="button" class="g-chip" data-sample="0">Depression</button>
+                        <button type="button" class="g-chip" data-sample="1">Happy</button>
+                        <button type="button" class="g-chip" data-sample="2">Anxiety</button>
+                        <button type="button" class="g-chip" data-sample="3">Anger</button>
+                        <button type="button" class="g-chip" data-sample="4">Sarcasm</button>
+                        <button type="button" class="g-chip" data-sample="5">Burnout</button>
+                    </div>
+
+                    <!-- Form Action Buttons -->
+                    <div class="g-form-actions">
+                        <button type="button" id="load-sample-btn" class="g-btn g-btn-secondary">
+                            <i class="fa-solid fa-shuffle"></i> Random Sample
+                        </button>
+                        <button type="submit" id="submit-btn" class="g-btn g-btn-primary">
+                            <i class="fa-solid fa-play"></i> ANALYZE SENTIMENT
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- RIGHT COLUMN: Results Console Card -->
+        <div class="g-card g-output-card" id="outputCard">
+
+            <!-- Console Navigation Tabs -->
+            <div class="g-tabs-bar">
+                <button type="button" class="g-tab-btn active" data-tab="tab-sentiment">
+                    <i class="fa-solid fa-chart-pie"></i> Sentiment &amp; Diagnostics
+                </button>
+                <button type="button" class="g-tab-btn" data-tab="tab-probabilities">
+                    <i class="fa-solid fa-bars-progress"></i> Class Probabilities
+                </button>
+                <button type="button" class="g-tab-btn" data-tab="tab-sarcasm">
+                    <i class="fa-solid fa-masks-theater"></i> Sarcasm &amp; Features
+                </button>
+                <button type="button" class="g-tab-btn" data-tab="tab-json">
+                    <i class="fa-solid fa-code"></i> JSON Response
+                </button>
+            </div>
+
+            <div class="g-card-body g-tab-container">
+
+                <!-- Empty State Placeholder -->
+                <div class="g-empty-state" id="emptyState">
+                    <div class="g-empty-icon">
+                        <i class="fa-solid fa-cloud-sun-rain"></i>
+                    </div>
+                    <h3 class="g-empty-title">Awaiting Text Input</h3>
+                    <p class="g-empty-desc">Click "ANALYZE SENTIMENT" or select a sample text to execute document sentiment scoring, psychological feature mapping, and sarcasm detection.</p>
+                </div>
+
+                <!-- Loading Spinner State -->
+                <div class="g-loading-state hidden" id="loadingState">
+                    <div class="g-spinner"></div>
+                    <div class="g-loading-text">Executing Google Cloud Vertex Inference...</div>
+                    <div class="g-loading-subtext">Tokenizing -> RoBERTa Embeddings -> Lexicon Vector Fusion</div>
+                </div>
+
+                <!-- Results Wrapper -->
+                <div class="g-results-wrapper hidden" id="resultsState">
+
+                    <!-- TAB 1: Document Sentiment & Diagnostics -->
+                    <div class="g-tab-pane active" id="tab-sentiment">
+
+                        <!-- Flagged Concern Alert Banner -->
+                        <div class="g-alert-banner hidden" id="flaggedBanner">
+                            <div class="g-alert-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                            <div class="g-alert-content">
+                                <strong>High Psychological Risk Flagged</strong>
+                                <p>This document exhibits severe indicators of mental distress. Clinical review recommended.</p>
+                            </div>
+                        </div>
+
+                        <!-- Overall Sentiment Score Meter (Google Natural Language Demo Style) -->
+                        <div class="g-meter-card">
+                            <div class="g-meter-header">
+                                <div>
+                                    <div class="g-meter-label">Document Sentiment Score</div>
+                                    <div class="g-meter-sub">Ranging from -1.0 (Negative) to +1.0 (Positive)</div>
+                                </div>
+                                <div class="g-meter-badges">
+                                    <span class="g-tag-pill" id="peSentimentTag">NEUTRAL</span>
+                                    <span class="g-risk-pill" id="riskBadge">Risk: None</span>
+                                    <span class="g-sarcasm-pill hidden" id="sarcasmBadge"><i class="fa-solid fa-masks-theater"></i> Sarcastic</span>
+                                </div>
+                            </div>
+
+                            <!-- Dual Score Bar (-1 to +1 Visualization) -->
+                            <div class="g-score-meter-wrap">
+                                <div class="g-score-scale">
+                                    <span>-1.0</span>
+                                    <span>-0.5</span>
+                                    <span>0.0</span>
+                                    <span>+0.5</span>
+                                    <span>+1.0</span>
+                                </div>
+                                <div class="g-meter-track">
+                                    <div class="g-meter-center-line"></div>
+                                    <div class="g-meter-pointer" id="meterPointer" style="left: 50%;"></div>
+                                </div>
+                            </div>
+
+                            <div class="g-meter-metrics-row">
+                                <div class="g-metric-item">
+                                    <span class="g-metric-name">Primary Class:</span>
+                                    <span class="g-metric-val" id="peClassLabel">Analyzing...</span>
+                                </div>
+                                <div class="g-metric-item">
+                                    <span class="g-metric-name">Confidence Score:</span>
+                                    <span class="g-metric-val" id="peConfidenceNum">0.00</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Psychological Diagnostics Grid -->
+                        <div class="g-section-title">
+                            <i class="fa-solid fa-stethoscope"></i> Psychological Diagnostics Breakdown
+                        </div>
+
+                        <div class="g-psych-list">
+                            <div class="g-psych-row">
+                                <div class="g-psych-label"><i class="fa-solid fa-cloud-rain g-icon-dep"></i> Depression</div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-dep" id="barDep" style="width: 10%;"></div>
+                                </div>
+                                <div class="g-psych-level" id="lvlDep">Low</div>
+                            </div>
+                            <div class="g-psych-row">
+                                <div class="g-psych-label"><i class="fa-solid fa-bolt g-icon-anx"></i> Anxiety</div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-anx" id="barAnx" style="width: 10%;"></div>
+                                </div>
+                                <div class="g-psych-level" id="lvlAnx">Low</div>
+                            </div>
+                            <div class="g-psych-row">
+                                <div class="g-psych-label"><i class="fa-solid fa-fire g-icon-str"></i> Stress</div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-str" id="barStr" style="width: 10%;"></div>
+                                </div>
+                                <div class="g-psych-level" id="lvlStr">Low</div>
+                            </div>
+                            <div class="g-psych-row">
+                                <div class="g-psych-label"><i class="fa-solid fa-volcano g-icon-ang"></i> Anger</div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-ang" id="barAng" style="width: 10%;"></div>
+                                </div>
+                                <div class="g-psych-level" id="lvlAng">Low</div>
+                            </div>
+                            <div class="g-psych-row">
+                                <div class="g-psych-label"><i class="fa-solid fa-face-smile g-icon-hap"></i> Happiness</div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-hap" id="barHap" style="width: 10%;"></div>
+                                </div>
+                                <div class="g-psych-level" id="lvlHap">Low</div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- TAB 2: Class Probabilities -->
+                    <div class="g-tab-pane" id="tab-probabilities">
+                        <div class="g-section-title">
+                            <i class="fa-solid fa-chart-column"></i> RoBERTa Neural Network Probabilities
+                        </div>
+
+                        <div class="g-prob-container">
+                            <div class="g-prob-item">
+                                <div class="g-prob-header">
+                                    <span>Happy / Positive</span>
+                                    <span class="g-prob-num" id="scNum0">0.0%</span>
+                                </div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-hap" id="scFill0" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="g-prob-item">
+                                <div class="g-prob-header">
+                                    <span>Neutral</span>
+                                    <span class="g-prob-num" id="scNum1">0.0%</span>
+                                </div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-neu" id="scFill1" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="g-prob-item">
+                                <div class="g-prob-header">
+                                    <span>Anxious / Stress</span>
+                                    <span class="g-prob-num" id="scNum2">0.0%</span>
+                                </div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-anx" id="scFill2" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                            <div class="g-prob-item">
+                                <div class="g-prob-header">
+                                    <span>Depressed / Sad</span>
+                                    <span class="g-prob-num" id="scNum3">0.0%</span>
+                                </div>
+                                <div class="g-progress-bar-bg">
+                                    <div class="g-progress-bar-fill fill-dep" id="scFill3" style="width: 0%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: Sarcasm & Feature Analysis -->
+                    <div class="g-tab-pane" id="tab-sarcasm">
+                        <div class="g-section-title">
+                            <i class="fa-solid fa-filter"></i> Extracted Feature Markers
+                        </div>
+                        <div class="g-keyword-flags" id="keywordFlags"></div>
+
+                        <div class="g-section-title" style="margin-top: 1.5rem;">
+                            <i class="fa-solid fa-quote-left"></i> Echo Input Text
+                        </div>
+                        <div class="g-echo-box" id="analyzedTextContent"></div>
+                    </div>
+
+                    <!-- TAB 4: Raw JSON Response -->
+                    <div class="g-tab-pane" id="tab-json">
+                        <div class="g-json-header">
+                            <span class="g-status-200"><i class="fa-solid fa-circle-check"></i> HTTP 200 OK</span>
+                            <button type="button" class="g-btn g-btn-sm" id="copyJsonBtn">
+                                <i class="fa-solid fa-copy"></i> Copy JSON
+                            </button>
+                        </div>
+                        <pre class="g-json-box"><code id="jsonResponseBox">{}</code></pre>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+
+</div>
+{% endblock %}

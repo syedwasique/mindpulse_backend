@@ -1,0 +1,917 @@
+{
+  "dataset": "GoEmotions (Demszky et al., 2020), single-label subset mapped to MindPulse sub-emotions",
+  "mapping": {
+    "joy": [
+      "Happy/Positive",
+      "Joy & Excitement"
+    ],
+    "excitement": [
+      "Happy/Positive",
+      "Joy & Excitement"
+    ],
+    "gratitude": [
+      "Happy/Positive",
+      "Gratitude & Thankfulness"
+    ],
+    "optimism": [
+      "Happy/Positive",
+      "Hope & Optimism"
+    ],
+    "relief": [
+      "Happy/Positive",
+      "Contentment & Relief"
+    ],
+    "pride": [
+      "Happy/Positive",
+      "Pride & Accomplishment"
+    ],
+    "grief": [
+      "Depressed/Sad",
+      "Grief & Heartbreak"
+    ],
+    "remorse": [
+      "Depressed/Sad",
+      "Guilt & Regret"
+    ],
+    "fear": [
+      "Anxious/Stress",
+      "Panic & Acute Fear"
+    ],
+    "nervousness": [
+      "Anxious/Stress",
+      "Worry & Overthinking"
+    ],
+    "embarrassment": [
+      "Anxious/Stress",
+      "Insecurity & Self-Doubt"
+    ],
+    "annoyance": [
+      "Anger/Hostility",
+      "Frustration & Annoyance"
+    ],
+    "anger": [
+      "Anger/Hostility",
+      "Indignation & Outrage"
+    ],
+    "disappointment": [
+      "Anger/Hostility",
+      "Betrayal & Disappointment"
+    ],
+    "disgust": [
+      "Anger/Hostility",
+      "Contempt & Disgust"
+    ],
+    "curiosity": [
+      "Neutral",
+      "Curiosity & Inquiry"
+    ],
+    "realization": [
+      "Neutral",
+      "Contemplation & Insight"
+    ],
+    "confusion": [
+      "Neutral",
+      "Ambivalent & Uncertain"
+    ],
+    "neutral": [
+      "Neutral",
+      "Calm & Objective"
+    ]
+  },
+  "dev_size": 1852,
+  "test_size": 1928,
+  "tuning_grid_dev": [
+    {
+      "boost": 0.0,
+      "dev_macro_f1": 0.5630967597402654,
+      "dev_accuracy": 0.5745140388768899
+    },
+    {
+      "boost": 0.03,
+      "dev_macro_f1": 0.5856132875938977,
+      "dev_accuracy": 0.5934125269978402
+    },
+    {
+      "boost": 0.06,
+      "dev_macro_f1": 0.594895650070575,
+      "dev_accuracy": 0.6009719222462203
+    },
+    {
+      "boost": 0.1,
+      "dev_macro_f1": 0.6097968907438758,
+      "dev_accuracy": 0.6128509719222462
+    },
+    {
+      "boost": 0.15,
+      "dev_macro_f1": 0.6147352693441394,
+      "dev_accuracy": 0.6166306695464363
+    },
+    {
+      "boost": 0.2,
+      "dev_macro_f1": 0.6162546966034791,
+      "dev_accuracy": 0.6214902807775378
+    },
+    {
+      "boost": 0.3,
+      "dev_macro_f1": 0.6219905285939735,
+      "dev_accuracy": 0.6252699784017278
+    }
+  ],
+  "temperature_calibration_dev": [
+    {
+      "temperature": 0.03,
+      "dev_nll": 1.5127860553518493
+    },
+    {
+      "temperature": 0.05,
+      "dev_nll": 1.1690597902020965
+    },
+    {
+      "temperature": 0.07,
+      "dev_nll": 1.0520087393884667
+    },
+    {
+      "temperature": 0.1,
+      "dev_nll": 1.0233064066552187
+    },
+    {
+      "temperature": 0.15,
+      "dev_nll": 1.0754423044018282
+    },
+    {
+      "temperature": 0.2,
+      "dev_nll": 1.1427451023690425
+    },
+    {
+      "temperature": 0.3,
+      "dev_nll": 1.2495950687554727
+    }
+  ],
+  "selected": {
+    "keyword_boost": 0.15,
+    "temperature": 0.1
+  },
+  "test": {
+    "Embedding only (no keywords)": {
+      "accuracy": 0.5534232365145229,
+      "macro_f1": 0.5143262762328203,
+      "per_class": {
+        "Ambivalent & Uncertain": {
+          "precision": 0.43902439024390244,
+          "recall": 0.5567010309278351,
+          "f1": 0.49090909090909096,
+          "support": 97
+        },
+        "Betrayal & Disappointment": {
+          "precision": 0.43283582089552236,
+          "recall": 0.32954545454545453,
+          "f1": 0.37419354838709673,
+          "support": 88
+        },
+        "Calm & Objective": {
+          "precision": 0.7857142857142857,
+          "recall": 0.44,
+          "f1": 0.5641025641025641,
+          "support": 400
+        },
+        "Contemplation & Insight": {
+          "precision": 0.2926829268292683,
+          "recall": 0.4044943820224719,
+          "f1": 0.339622641509434,
+          "support": 89
+        },
+        "Contempt & Disgust": {
+          "precision": 0.37962962962962965,
+          "recall": 0.5394736842105263,
+          "f1": 0.4456521739130435,
+          "support": 76
+        },
+        "Contentment & Relief": {
+          "precision": 0.09523809523809523,
+          "recall": 0.5714285714285714,
+          "f1": 0.16326530612244897,
+          "support": 7
+        },
+        "Curiosity & Inquiry": {
+          "precision": 0.6218905472636815,
+          "recall": 0.7102272727272727,
+          "f1": 0.6631299734748011,
+          "support": 176
+        },
+        "Frustration & Annoyance": {
+          "precision": 0.4690721649484536,
+          "recall": 0.4690721649484536,
+          "f1": 0.4690721649484536,
+          "support": 194
+        },
+        "Gratitude & Thankfulness": {
+          "precision": 0.8908296943231441,
+          "recall": 0.7846153846153846,
+          "f1": 0.834355828220859,
+          "support": 260
+        },
+        "Grief & Heartbreak": {
+          "precision": 0.16666666666666666,
+          "recall": 0.5,
+          "f1": 0.25,
+          "support": 2
+        },
+        "Guilt & Regret": {
+          "precision": 1.0,
+          "recall": 0.8636363636363636,
+          "f1": 0.9268292682926829,
+          "support": 44
+        },
+        "Hope & Optimism": {
+          "precision": 0.5555555555555556,
+          "recall": 0.794392523364486,
+          "f1": 0.6538461538461539,
+          "support": 107
+        },
+        "Indignation & Outrage": {
+          "precision": 0.5376344086021505,
+          "recall": 0.3816793893129771,
+          "f1": 0.44642857142857145,
+          "support": 131
+        },
+        "Insecurity & Self-Doubt": {
+          "precision": 0.56,
+          "recall": 0.6086956521739131,
+          "f1": 0.5833333333333334,
+          "support": 23
+        },
+        "Joy & Excitement": {
+          "precision": 0.8205128205128205,
+          "recall": 0.4266666666666667,
+          "f1": 0.5614035087719298,
+          "support": 150
+        },
+        "Panic & Acute Fear": {
+          "precision": 0.875,
+          "recall": 0.6461538461538462,
+          "f1": 0.7433628318584071,
+          "support": 65
+        },
+        "Pride & Accomplishment": {
+          "precision": 0.1724137931034483,
+          "recall": 0.7142857142857143,
+          "f1": 0.2777777777777778,
+          "support": 7
+        },
+        "Worry & Overthinking": {
+          "precision": 0.36363636363636365,
+          "recall": 0.6666666666666666,
+          "f1": 0.4705882352941177,
+          "support": 12
+        }
+      },
+      "n": 1928
+    },
+    "Keyword only (no embedding)": {
+      "accuracy": 0.241701244813278,
+      "macro_f1": 0.3144656330683928,
+      "per_class": {
+        "Ambivalent & Uncertain": {
+          "precision": 0.7073170731707317,
+          "recall": 0.29896907216494845,
+          "f1": 0.42028985507246375,
+          "support": 97
+        },
+        "Betrayal & Disappointment": {
+          "precision": 0.8888888888888888,
+          "recall": 0.09090909090909091,
+          "f1": 0.16494845360824742,
+          "support": 88
+        },
+        "Calm & Objective": {
+          "precision": 0.6666666666666666,
+          "recall": 0.005,
+          "f1": 0.009925558312655087,
+          "support": 400
+        },
+        "Contemplation & Insight": {
+          "precision": 0.8421052631578947,
+          "recall": 0.1797752808988764,
+          "f1": 0.2962962962962963,
+          "support": 89
+        },
+        "Contempt & Disgust": {
+          "precision": 0.9444444444444444,
+          "recall": 0.2236842105263158,
+          "f1": 0.3617021276595745,
+          "support": 76
+        },
+        "Contentment & Relief": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "Curiosity & Inquiry": {
+          "precision": 0.7317073170731707,
+          "recall": 0.17045454545454544,
+          "f1": 0.27649769585253453,
+          "support": 176
+        },
+        "Frustration & Annoyance": {
+          "precision": 0.85,
+          "recall": 0.08762886597938144,
+          "f1": 0.1588785046728972,
+          "support": 194
+        },
+        "Gratitude & Thankfulness": {
+          "precision": 1.0,
+          "recall": 0.8730769230769231,
+          "f1": 0.9322381930184805,
+          "support": 260
+        },
+        "Grief & Heartbreak": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "Guilt & Regret": {
+          "precision": 1.0,
+          "recall": 0.13636363636363635,
+          "f1": 0.24000000000000002,
+          "support": 44
+        },
+        "Hope & Optimism": {
+          "precision": 0.9433962264150944,
+          "recall": 0.4672897196261682,
+          "f1": 0.625,
+          "support": 107
+        },
+        "Indignation & Outrage": {
+          "precision": 0.6,
+          "recall": 0.04580152671755725,
+          "f1": 0.08510638297872342,
+          "support": 131
+        },
+        "Insecurity & Self-Doubt": {
+          "precision": 0.6666666666666666,
+          "recall": 0.08695652173913043,
+          "f1": 0.15384615384615383,
+          "support": 23
+        },
+        "Joy & Excitement": {
+          "precision": 0.84,
+          "recall": 0.14,
+          "f1": 0.24000000000000002,
+          "support": 150
+        },
+        "Panic & Acute Fear": {
+          "precision": 1.0,
+          "recall": 0.38461538461538464,
+          "f1": 0.5555555555555556,
+          "support": 65
+        },
+        "Pride & Accomplishment": {
+          "precision": 1.0,
+          "recall": 0.2857142857142857,
+          "f1": 0.4444444444444445,
+          "support": 7
+        },
+        "Worry & Overthinking": {
+          "precision": 0.7272727272727273,
+          "recall": 0.6666666666666666,
+          "f1": 0.6956521739130435,
+          "support": 12
+        }
+      },
+      "n": 1928
+    },
+    "Hybrid: embedding + keywords (MindPulse)": {
+      "accuracy": 0.5975103734439834,
+      "macro_f1": 0.5666115675392344,
+      "per_class": {
+        "Ambivalent & Uncertain": {
+          "precision": 0.4732824427480916,
+          "recall": 0.6391752577319587,
+          "f1": 0.5438596491228069,
+          "support": 97
+        },
+        "Betrayal & Disappointment": {
+          "precision": 0.5076923076923077,
+          "recall": 0.375,
+          "f1": 0.4313725490196078,
+          "support": 88
+        },
+        "Calm & Objective": {
+          "precision": 0.8101851851851852,
+          "recall": 0.4375,
+          "f1": 0.5681818181818182,
+          "support": 400
+        },
+        "Contemplation & Insight": {
+          "precision": 0.3389830508474576,
+          "recall": 0.449438202247191,
+          "f1": 0.3864734299516908,
+          "support": 89
+        },
+        "Contempt & Disgust": {
+          "precision": 0.42342342342342343,
+          "recall": 0.618421052631579,
+          "f1": 0.502673796791444,
+          "support": 76
+        },
+        "Contentment & Relief": {
+          "precision": 0.125,
+          "recall": 0.5714285714285714,
+          "f1": 0.20512820512820512,
+          "support": 7
+        },
+        "Curiosity & Inquiry": {
+          "precision": 0.6359223300970874,
+          "recall": 0.7443181818181818,
+          "f1": 0.6858638743455497,
+          "support": 176
+        },
+        "Frustration & Annoyance": {
+          "precision": 0.49238578680203043,
+          "recall": 0.5,
+          "f1": 0.49616368286445006,
+          "support": 194
+        },
+        "Gratitude & Thankfulness": {
+          "precision": 0.9126984126984127,
+          "recall": 0.8846153846153846,
+          "f1": 0.8984375,
+          "support": 260
+        },
+        "Grief & Heartbreak": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333333333333333,
+          "support": 2
+        },
+        "Guilt & Regret": {
+          "precision": 1.0,
+          "recall": 0.9318181818181818,
+          "f1": 0.9647058823529412,
+          "support": 44
+        },
+        "Hope & Optimism": {
+          "precision": 0.6458333333333334,
+          "recall": 0.8691588785046729,
+          "f1": 0.7410358565737053,
+          "support": 107
+        },
+        "Indignation & Outrage": {
+          "precision": 0.5824175824175825,
+          "recall": 0.40458015267175573,
+          "f1": 0.4774774774774775,
+          "support": 131
+        },
+        "Insecurity & Self-Doubt": {
+          "precision": 0.6363636363636364,
+          "recall": 0.6086956521739131,
+          "f1": 0.6222222222222223,
+          "support": 23
+        },
+        "Joy & Excitement": {
+          "precision": 0.8947368421052632,
+          "recall": 0.4533333333333333,
+          "f1": 0.6017699115044247,
+          "support": 150
+        },
+        "Panic & Acute Fear": {
+          "precision": 0.8888888888888888,
+          "recall": 0.7384615384615385,
+          "f1": 0.8067226890756303,
+          "support": 65
+        },
+        "Pride & Accomplishment": {
+          "precision": 0.2222222222222222,
+          "recall": 0.8571428571428571,
+          "f1": 0.35294117647058826,
+          "support": 7
+        },
+        "Worry & Overthinking": {
+          "precision": 0.47368421052631576,
+          "recall": 0.75,
+          "f1": 0.5806451612903226,
+          "support": 12
+        }
+      },
+      "n": 1928
+    },
+    "Majority-class baseline": {
+      "accuracy": 0.4994813278008299,
+      "macro_f1": 0.20442235649238658,
+      "per_class": {
+        "Ambivalent & Uncertain": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 97
+        },
+        "Betrayal & Disappointment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 88
+        },
+        "Calm & Objective": {
+          "precision": 0.5249343832020997,
+          "recall": 1.0,
+          "f1": 0.6884681583476764,
+          "support": 400
+        },
+        "Contemplation & Insight": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 89
+        },
+        "Contempt & Disgust": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 76
+        },
+        "Contentment & Relief": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "Curiosity & Inquiry": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 176
+        },
+        "Frustration & Annoyance": {
+          "precision": 0.3967280163599182,
+          "recall": 1.0,
+          "f1": 0.568081991215227,
+          "support": 194
+        },
+        "Gratitude & Thankfulness": {
+          "precision": 0.4896421845574388,
+          "recall": 1.0,
+          "f1": 0.6573957016434893,
+          "support": 260
+        },
+        "Grief & Heartbreak": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 2
+        },
+        "Guilt & Regret": {
+          "precision": 0.9565217391304348,
+          "recall": 1.0,
+          "f1": 0.9777777777777777,
+          "support": 44
+        },
+        "Hope & Optimism": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 107
+        },
+        "Indignation & Outrage": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 131
+        },
+        "Insecurity & Self-Doubt": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 23
+        },
+        "Joy & Excitement": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 150
+        },
+        "Panic & Acute Fear": {
+          "precision": 0.65,
+          "recall": 1.0,
+          "f1": 0.787878787878788,
+          "support": 65
+        },
+        "Pride & Accomplishment": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 7
+        },
+        "Worry & Overthinking": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 12
+        }
+      },
+      "n": 1928
+    }
+  },
+  "test_top2_accuracy": 0.7909751037344398,
+  "test_per_category": {
+    "Happy/Positive": {
+      "accuracy": 0.7551789077212806,
+      "macro_f1": 0.5598625299353847,
+      "per_class": {
+        "Contentment & Relief": {
+          "precision": 0.125,
+          "recall": 0.5714285714285714,
+          "f1": 0.20512820512820512,
+          "support": 7
+        },
+        "Gratitude & Thankfulness": {
+          "precision": 0.9126984126984127,
+          "recall": 0.8846153846153846,
+          "f1": 0.8984375,
+          "support": 260
+        },
+        "Hope & Optimism": {
+          "precision": 0.6458333333333334,
+          "recall": 0.8691588785046729,
+          "f1": 0.7410358565737053,
+          "support": 107
+        },
+        "Joy & Excitement": {
+          "precision": 0.8947368421052632,
+          "recall": 0.4533333333333333,
+          "f1": 0.6017699115044247,
+          "support": 150
+        },
+        "Pride & Accomplishment": {
+          "precision": 0.2222222222222222,
+          "recall": 0.8571428571428571,
+          "f1": 0.35294117647058826,
+          "support": 7
+        }
+      },
+      "n": 531
+    },
+    "Depressed/Sad": {
+      "accuracy": 0.9130434782608695,
+      "macro_f1": 0.6490196078431373,
+      "per_class": {
+        "Grief & Heartbreak": {
+          "precision": 0.25,
+          "recall": 0.5,
+          "f1": 0.3333333333333333,
+          "support": 2
+        },
+        "Guilt & Regret": {
+          "precision": 1.0,
+          "recall": 0.9318181818181818,
+          "f1": 0.9647058823529412,
+          "support": 44
+        }
+      },
+      "n": 46
+    },
+    "Anxious/Stress": {
+      "accuracy": 0.71,
+      "macro_f1": 0.6698633575293917,
+      "per_class": {
+        "Insecurity & Self-Doubt": {
+          "precision": 0.6363636363636364,
+          "recall": 0.6086956521739131,
+          "f1": 0.6222222222222223,
+          "support": 23
+        },
+        "Panic & Acute Fear": {
+          "precision": 0.8888888888888888,
+          "recall": 0.7384615384615385,
+          "f1": 0.8067226890756303,
+          "support": 65
+        },
+        "Worry & Overthinking": {
+          "precision": 0.47368421052631576,
+          "recall": 0.75,
+          "f1": 0.5806451612903226,
+          "support": 12
+        }
+      },
+      "n": 100
+    },
+    "Anger/Hostility": {
+      "accuracy": 0.4703476482617587,
+      "macro_f1": 0.4769218765382448,
+      "per_class": {
+        "Betrayal & Disappointment": {
+          "precision": 0.5076923076923077,
+          "recall": 0.375,
+          "f1": 0.4313725490196078,
+          "support": 88
+        },
+        "Contempt & Disgust": {
+          "precision": 0.42342342342342343,
+          "recall": 0.618421052631579,
+          "f1": 0.502673796791444,
+          "support": 76
+        },
+        "Frustration & Annoyance": {
+          "precision": 0.49238578680203043,
+          "recall": 0.5,
+          "f1": 0.49616368286445006,
+          "support": 194
+        },
+        "Indignation & Outrage": {
+          "precision": 0.5824175824175825,
+          "recall": 0.40458015267175573,
+          "f1": 0.4774774774774775,
+          "support": 131
+        }
+      },
+      "n": 489
+    },
+    "Neutral": {
+      "accuracy": 0.5354330708661418,
+      "macro_f1": 0.5460946929004664,
+      "per_class": {
+        "Ambivalent & Uncertain": {
+          "precision": 0.4732824427480916,
+          "recall": 0.6391752577319587,
+          "f1": 0.5438596491228069,
+          "support": 97
+        },
+        "Calm & Objective": {
+          "precision": 0.8101851851851852,
+          "recall": 0.4375,
+          "f1": 0.5681818181818182,
+          "support": 400
+        },
+        "Contemplation & Insight": {
+          "precision": 0.3389830508474576,
+          "recall": 0.449438202247191,
+          "f1": 0.3864734299516908,
+          "support": 89
+        },
+        "Curiosity & Inquiry": {
+          "precision": 0.6359223300970874,
+          "recall": 0.7443181818181818,
+          "f1": 0.6858638743455497,
+          "support": 176
+        }
+      },
+      "n": 762
+    }
+  },
+  "confusion": {
+    "Frustration & Annoyance": {
+      "Indignation & Outrage": 31,
+      "Frustration & Annoyance": 97,
+      "Betrayal & Disappointment": 19,
+      "Contempt & Disgust": 40,
+      "Resentment & Bitterness": 7
+    },
+    "Contempt & Disgust": {
+      "Contempt & Disgust": 47,
+      "Frustration & Annoyance": 19,
+      "Betrayal & Disappointment": 8,
+      "Resentment & Bitterness": 1,
+      "Indignation & Outrage": 1
+    },
+    "Calm & Objective": {
+      "Pragmatic & Informational": 72,
+      "Calm & Objective": 175,
+      "Contemplation & Insight": 70,
+      "Ambivalent & Uncertain": 35,
+      "Curiosity & Inquiry": 48
+    },
+    "Hope & Optimism": {
+      "Hope & Optimism": 93,
+      "Pride & Accomplishment": 4,
+      "Contentment & Relief": 4,
+      "Gratitude & Thankfulness": 5,
+      "Joy & Excitement": 1
+    },
+    "Indignation & Outrage": {
+      "Frustration & Annoyance": 47,
+      "Indignation & Outrage": 53,
+      "Contempt & Disgust": 15,
+      "Betrayal & Disappointment": 5,
+      "Resentment & Bitterness": 11
+    },
+    "Insecurity & Self-Doubt": {
+      "Insecurity & Self-Doubt": 14,
+      "Panic & Acute Fear": 5,
+      "Worry & Overthinking": 1,
+      "Restlessness & Agitation": 1,
+      "Overwhelm & Workload": 2
+    },
+    "Contemplation & Insight": {
+      "Calm & Objective": 22,
+      "Contemplation & Insight": 40,
+      "Ambivalent & Uncertain": 15,
+      "Pragmatic & Informational": 10,
+      "Curiosity & Inquiry": 2
+    },
+    "Panic & Acute Fear": {
+      "Panic & Acute Fear": 48,
+      "Worry & Overthinking": 9,
+      "Insecurity & Self-Doubt": 6,
+      "Restlessness & Agitation": 2
+    },
+    "Gratitude & Thankfulness": {
+      "Gratitude & Thankfulness": 230,
+      "Hope & Optimism": 15,
+      "Joy & Excitement": 6,
+      "Contentment & Relief": 7,
+      "Pride & Accomplishment": 2
+    },
+    "Curiosity & Inquiry": {
+      "Curiosity & Inquiry": 131,
+      "Calm & Objective": 15,
+      "Ambivalent & Uncertain": 19,
+      "Contemplation & Insight": 4,
+      "Pragmatic & Informational": 7
+    },
+    "Betrayal & Disappointment": {
+      "Betrayal & Disappointment": 33,
+      "Frustration & Annoyance": 34,
+      "Indignation & Outrage": 6,
+      "Resentment & Bitterness": 6,
+      "Contempt & Disgust": 9
+    },
+    "Joy & Excitement": {
+      "Pride & Accomplishment": 15,
+      "Gratitude & Thankfulness": 16,
+      "Joy & Excitement": 68,
+      "Contentment & Relief": 16,
+      "Hope & Optimism": 35
+    },
+    "Ambivalent & Uncertain": {
+      "Ambivalent & Uncertain": 62,
+      "Curiosity & Inquiry": 25,
+      "Pragmatic & Informational": 2,
+      "Calm & Objective": 4,
+      "Contemplation & Insight": 4
+    },
+    "Pride & Accomplishment": {
+      "Pride & Accomplishment": 6,
+      "Contentment & Relief": 1
+    },
+    "Guilt & Regret": {
+      "Guilt & Regret": 41,
+      "Grief & Heartbreak": 3
+    },
+    "Grief & Heartbreak": {
+      "Grief & Heartbreak": 1,
+      "Hopelessness & Despair": 1
+    },
+    "Contentment & Relief": {
+      "Contentment & Relief": 4,
+      "Hope & Optimism": 1,
+      "Gratitude & Thankfulness": 1,
+      "Joy & Excitement": 1
+    },
+    "Worry & Overthinking": {
+      "Worry & Overthinking": 9,
+      "Insecurity & Self-Doubt": 2,
+      "Panic & Acute Fear": 1
+    }
+  },
+  "end_to_end": {
+    "n": 300,
+    "tier1_category_accuracy": 0.5166666666666667,
+    "end_to_end_accuracy": 0.2866666666666667,
+    "tier2_accuracy_given_tier1_correct": 0.5548387096774193,
+    "seconds": 240.2083444595337
+  },
+  "check_set_25": {
+    "Embedding only": {
+      "accuracy": 0.9,
+      "macro_f1": 0.8933333333333334
+    },
+    "Hybrid (MindPulse)": {
+      "accuracy": 0.92,
+      "macro_f1": 0.9146666666666667
+    }
+  },
+  "check_set_misses": [
+    [
+      "My neighbour drove me to the hospital at midnight, I owe him so much",
+      "Gratitude & Thankfulness",
+      "Pride & Accomplishment"
+    ],
+    [
+      "I wish I had visited my grandfather before he died",
+      "Guilt & Regret",
+      "Grief & Heartbreak"
+    ],
+    [
+      "I'm afraid they'll laugh at me if I speak up in class",
+      "Insecurity & Self-Doubt",
+      "Panic & Acute Fear"
+    ],
+    [
+      "My closest friend told everyone my secret",
+      "Betrayal & Disappointment",
+      "Resentment & Bitterness"
+    ]
+  ],
+  "chance_level_accuracy": 0.2
+}

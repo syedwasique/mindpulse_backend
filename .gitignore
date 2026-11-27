@@ -1,0 +1,21 @@
+# Secrets (set these in Railway Variables)
+.env
+.env.*
+!.env.example
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+
+# Large model files: best_hybrid_model.pt is downloaded from Hugging Face at startup
+*.pt
+!models/sub_emotion_prototypes.pt
+.hf_cache/
+
+# Local-only
+instance/
+data/raw/
+data/processed/
+temp_embedded_pdfs/

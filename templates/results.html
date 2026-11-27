@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+
+{% block title %}Analysis Results — MindPulse{% endblock %}
+
+{% block content %}
+<section style="max-width: 760px; margin: 3rem auto; padding: 0 1rem;">
+
+    <!-- Back link -->
+    <a href="{{ url_for('views.index') }}" style="display:inline-flex;align-items:center;gap:.45rem;font-size:.85rem;font-weight:600;color:var(--text-3);margin-bottom:1.5rem;transition:color .2s;" onmouseover="this.style.color='var(--cyan)'" onmouseout="this.style.color='var(--text-3)'">
+        <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+    </a>
+
+    <div class="panel" style="padding: 0;">
+        <!-- Top accent -->
+        <div style="height:3px;background:var(--grad-brand);border-radius:var(--r-2xl) var(--r-2xl) 0 0;"></div>
+
+        <div style="padding: 1.75rem 2rem;">
+
+            <!-- Header -->
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.75rem;margin-bottom:1.5rem;padding-bottom:1.25rem;border-bottom:1px solid var(--border);">
+                <div style="display:flex;align-items:center;gap:.85rem;">
+                    <div class="panel-icon-wrap icon-cyan">
+                        <i class="fa-solid fa-chart-bar"></i>
+                    </div>
+                    <div>
+                        <h1 style="font-family:var(--font-display);font-size:1.3rem;font-weight:700;letter-spacing:-.3px;">Diagnostic Report</h1>
+                        <p style="font-size:.78rem;color:var(--text-3);margin-top:1px;">Hybrid RoBERTa + NRC Lexicon Analysis</p>
+                    </div>
+                </div>
+                <span class="risk-badge risk-{{ result.risk_level.lower() if result.risk_level else 'none' }}">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    Risk: {{ result.risk_level or 'None' }}
+                </span>
+            </div>
+
+            <!-- Flagged banner -->
+            {% if result.flagged %}
+            <div class="alert-banner" style="margin-bottom:1.5rem;">
+                <div class="alert-icon-wrap"><i class="fa-solid fa-triangle-exclamation"></i></div>
+                <div class="alert-content">
+                    <strong>High Psychological Concern Detected</strong>
+                    <p>This text exhibits strong markers of significant psychological distress. Early intervention review is recommended.</p>
+                </div>
+            </div>
+            {% endif %}
+
+            <!-- Primary emotion -->
+            <div class="primary-emotion-card" style="margin-bottom:1.5rem;">
+                <div class="pe-left">
+                    <div class="pe-label-wrap">
+                        <span class="pe-class-label">{{ result.predicted_label }}</span>
+                        <span class="pe-sentiment-tag tag-{{ result.sentiment.lower() }}">{{ result.sentiment }}</span>
+                        {% if result.is_sarcastic %}
+                        <span class="badge-pill"><i class="fa-solid fa-masks-theater"></i> Sarcasm</span>
+                        {% endif %}
+                    </div>
+                    <div class="pe-confidence-bar-wrap">
+                        <div class="pe-confidence-bar-bg">
+                            <div class="pe-confidence-bar-fill" style="width:{{ (result.sentiment_score * 100)|round(1) }}%;"></div>
+                        </div>
+                        <span class="pe-confidence-num">{{ "%.1f"|format(result.sentiment_score * 100) }}%</span>
+                    </div>
+                    <span class="pe-sublabel">Model Confidence</span>
+                </div>
+            </div>
+
+            <!-- Analyzed text -->
+            <div class="analyzed-text-card" style="margin-bottom:1.5rem;">
+                <div class="analyzed-text-header">
+                    <i class="fa-solid fa-quote-left"></i>
+                    <span>Analyzed Text</span>
+                </div>
+                <p class="analyzed-text-content">{{ result.text }}</p>
+            </div>
+
+            <!-- Psychological states -->
+            <div class="section-label" style="margin-bottom:.75rem;">
+                <i class="fa-solid fa-brain-circuit"></i> Psychological Indicators
+            </div>
+            <div style="display:flex;flex-direction:column;gap:.5rem;margin-bottom:1.75rem;">
+                {% for state, level in result.psychological_states.items() %}
+                {% set fill_pct = 12 %}
+                {% if level == 'Medium' %}{% set fill_pct = 52 %}{% elif level == 'High' %}{% set fill_pct = 90 %}{% endif %}
+                {% set col = '#8b5cf6' %}
+                {% if state == 'anxiety' %}{% set col = '#22d3ee' %}
+                {% elif state == 'stress' %}{% set col = '#f59e0b' %}
+                {% elif state == 'anger' %}{% set col = '#f43f5e' %}
+                {% elif state == 'happiness' %}{% set col = '#10b981' %}
+                {% endif %}
+                <div class="score-row">
+                    <span class="score-row-label">{{ state|capitalize }}</span>
+                    <div class="score-row-bar-bg">
+                        <div class="score-row-fill" style="width:{{ fill_pct }}%;background:{{ col }};"></div>
+                    </div>
+                    <span class="score-row-num" style="color:{% if level=='High' %}#f43f5e{% elif level=='Medium' %}#f59e0b{% else %}#10b981{% endif %};">{{ level }}</span>
+                </div>
+                {% endfor %}
+            </div>
+
+            <!-- Actions -->
+            <div style="display:flex;gap:.75rem;flex-wrap:wrap;">
+                <a href="{{ url_for('views.index') }}" class="btn btn-primary" style="text-decoration:none;">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                    Run Another Analysis
+                </a>
+            </div>
+
+        </div>
+    </div>
+</section>
+{% endblock %}
