@@ -24,7 +24,8 @@ COPY . .
 
 # Hugging Face Spaces runs the container as a non-root user (uid 1000):
 # make /app writable so the private model download and prototype cache can be saved.
-RUN chmod -R a+rwX /app /usr/local/share/nltk_data
+# NLTK data must NOT be writable by others: newer NLTK refuses to load it if it is.
+RUN chmod -R a+rwX /app && chmod -R a+rX,go-w /usr/local/share/nltk_data
 
 # PORT defaults to 7860 (Hugging Face Spaces); Railway and others override it.
 # One worker: each worker loads ~1.5 GB of models into RAM. Threads handle concurrency.
