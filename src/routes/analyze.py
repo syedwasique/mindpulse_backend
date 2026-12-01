@@ -258,10 +258,13 @@ def analyze_text():
     # Persist analysis history to Supabase (non-critical if unconfigured)
     try:
         from src.supabase_client import get_supabase, is_supabase_configured
-        if is_supabase_configured():
+        from src.routes.chat import _ensure_user_exists, is_anonymous_uid
+        user_uid = (data.get('user_uid') or '').strip()
+        # save_history=false: re-opening a past entry must not create a duplicate.
+        # Anonymous/shared "guest" uid: nothing is saved (it would be visible to nobody).
+        should_save = data.get('save_history', True) is not False and not is_anonymous_uid(user_uid)
+        if should_save and is_supabase_configured():
             sb = get_supabase()
-            user_uid = data.get('user_uid') or 'guest'
-            from src.routes.chat import _ensure_user_exists
             _ensure_user_exists(sb, user_uid)
 
             sb.table('analysis_history').insert({

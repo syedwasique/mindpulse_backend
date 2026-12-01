@@ -76,6 +76,10 @@ contrast clauses, emotion words used in neutral reports).
   (*"rent is due Friday and my salary hasn't come"*), indirect sadness
   (*"everyone forgot my birthday"*), some small talk. These need more training
   data with such examples (future work: fine-tune with hard examples).
+- **Overlap with fine-tuning data:** 83 of the 167 legacy sentences also appear in
+  `finetune_dataset.csv` (the model was fine-tuned on them), so the legacy split is a
+  regression check, not an estimate of accuracy on new text. Hard-dev and holdout have
+  zero overlap with any training or fine-tuning data.
 - The hand-written suites are small (258 sentences total); numbers indicate
   direction and size of the effect, not population accuracy.
 

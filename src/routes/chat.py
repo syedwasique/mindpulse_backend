@@ -22,6 +22,15 @@ from src.routes.analyze import (
 
 bp = Blueprint('chat', __name__, url_prefix='/chat')
 
+# Before per-device guest IDs existed, every guest used the literal uid "guest", so all
+# guests shared one history. That shared bucket is treated as anonymous: nothing is
+# listed for it and nothing new is saved under it.
+SHARED_GUEST_UID = "guest"
+
+
+def is_anonymous_uid(uid: str | None) -> bool:
+    return not uid or not str(uid).strip() or str(uid).strip() == SHARED_GUEST_UID
+
 # ── Aggregation Thresholds (Spec §7.5) ────────────────────────────────────────
 THRESHOLDS = {
     "dominant_min_share": 0.40,
@@ -253,15 +262,16 @@ def emotion_aware_fallback(text: str, analysis: dict | None = None) -> str:
 def _ensure_user_exists(sb, user_uid: str):
     """Ensure a user row exists in Supabase to satisfy foreign key constraints."""
     if not user_uid:
-        user_uid = "guest"
+        user_uid = SHARED_GUEST_UID
+    is_guest = str(user_uid).startswith("guest")
     existing = sb.table('users').select('firebase_uid').eq('firebase_uid', user_uid).execute()
     if not existing.data:
         sb.table('users').insert({
             'firebase_uid': user_uid,
-            'email': 'guest@mindpulse.local' if user_uid == 'guest' else None,
-            'display_name': 'Guest User' if user_uid == 'guest' else 'MindPulse User',
-            'auth_provider': 'guest' if user_uid == 'guest' else 'email',
-            'is_guest': user_uid == 'guest',
+            'email': 'guest@mindpulse.local' if is_guest else None,
+            'display_name': 'Guest User' if is_guest else 'MindPulse User',
+            'auth_provider': 'guest' if is_guest else 'email',
+            'is_guest': is_guest,
         }).execute()
 
 
@@ -859,20 +869,46 @@ def sync_user():
 
 @bp.route('/user/<firebase_uid>/history', methods=['GET', 'OPTIONS'])
 def get_user_history(firebase_uid):
-    """Get a user's past single-post analyses."""
+    """Get a user's past single-post (dashboard) analyses, newest first."""
     if request.method == 'OPTIONS':
         return '', 204
     if not is_supabase_configured():
         return jsonify({"history": [], "warning": "Supabase not configured"}), 200
+    if is_anonymous_uid(firebase_uid):
+        return jsonify({"history": []})
+    try:
+        limit = max(1, min(int(request.args.get('limit', 50)), 200))
+    except ValueError:
+        limit = 50
     try:
         sb = get_supabase()
         result = sb.table('analysis_history') \
             .select('*') \
             .eq('user_uid', firebase_uid) \
             .order('created_at', desc=True) \
-            .limit(50) \
+            .limit(limit) \
             .execute()
         return jsonify({"history": result.data or []})
+    except Exception as e:
+        return jsonify({"error": str(e)}), 500
+
+
+@bp.route('/user/<firebase_uid>/history/<entry_id>', methods=['DELETE', 'OPTIONS'])
+def delete_history_entry(firebase_uid, entry_id):
+    """Delete one dashboard analysis — only if it belongs to this user."""
+    if request.method == 'OPTIONS':
+        return '', 204
+    if not is_supabase_configured():
+        return jsonify({"error": "Supabase is not configured."}), 503
+    if is_anonymous_uid(firebase_uid):
+        return jsonify({"error": "Not allowed"}), 403
+    try:
+        sb = get_supabase()
+        res = sb.table('analysis_history').delete() \
+            .eq('id', entry_id).eq('user_uid', firebase_uid).execute()
+        if not res.data:
+            return jsonify({"error": "Entry not found"}), 404
+        return jsonify({"status": "deleted", "id": entry_id})
     except Exception as e:
         return jsonify({"error": str(e)}), 500
 
@@ -882,7 +918,7 @@ def get_user_stats(firebase_uid):
     """Get user's total analyses, screening sessions, and join date."""
     if request.method == 'OPTIONS':
         return '', 204
-    if not is_supabase_configured():
+    if not is_supabase_configured() or is_anonymous_uid(firebase_uid):
         return jsonify({"total_analyses": 0, "total_sessions": 0, "member_since": None}), 200
     try:
         sb = get_supabase()
@@ -904,7 +940,7 @@ def get_user_sessions(firebase_uid):
     """Get list of past screening sessions for a user."""
     if request.method == 'OPTIONS':
         return '', 204
-    if not is_supabase_configured():
+    if not is_supabase_configured() or is_anonymous_uid(firebase_uid):
         return jsonify({"sessions": []}), 200
     try:
         sb = get_supabase()
@@ -1262,13 +1298,21 @@ def get_session_report_pdf(session_id):
 
 @bp.route('/session/<session_id>', methods=['DELETE', 'OPTIONS'])
 def delete_session(session_id):
-    """Allow users to delete a screening session and its messages (Spec §10)."""
+    """Allow users to delete their own screening session and its messages (Spec §10)."""
     if request.method == 'OPTIONS':
         return '', 204
     if not is_supabase_configured():
         return jsonify({"error": "Supabase is not configured."}), 503
+    user_uid = (request.args.get('user_uid') or '').strip()
+    if is_anonymous_uid(user_uid):
+        return jsonify({"error": "user_uid is required"}), 400
     try:
         sb = get_supabase()
+        owner = sb.table('chat_sessions').select('user_uid').eq('session_id', session_id).execute()
+        if not owner.data:
+            return jsonify({"error": "Session not found"}), 404
+        if owner.data[0].get('user_uid') != user_uid:
+            return jsonify({"error": "You can only delete your own sessions"}), 403
         sb.table('chat_messages').delete().eq('session_id', session_id).execute()
         sb.table('chat_sessions').delete().eq('session_id', session_id).execute()
         return jsonify({"status": "deleted", "session_id": session_id})
